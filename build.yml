@@ -1,0 +1,32 @@
+
+name: DIV-4 Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate C++ source
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++
+
+      - name: Check C++ syntax
+        run: |
+          g++ -std=c++17 \
+            -Wall -Wextra \
+            -fsyntax-only src/main.cpp
+
+      - name: Report success
+        run: echo "DIV-4 source validation passed!"
